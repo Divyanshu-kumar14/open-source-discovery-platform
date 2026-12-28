@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import { ProjectDetails } from "@/components/ProjectDetails";
 import { getProjectBySlug, getProjectPath, getProjects } from "@/lib/projects";
-import { sharedOpenGraph } from "@/lib/site";
+import { feedAlternates, sharedOpenGraph } from "@/lib/site";
 
 export function generateStaticParams() {
   return getProjects().map((project) => ({ slug: project.slug }));
@@ -22,7 +22,7 @@ export async function generateMetadata({
   return {
     title: project.name,
     description: project.description,
-    alternates: { canonical: path },
+    alternates: { canonical: path, ...feedAlternates },
     openGraph: {
       ...sharedOpenGraph,
       url: path,

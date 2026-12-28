@@ -39,6 +39,11 @@ export default function Home() {
         <Link href="/submit-project" className="btn">
           Submit a project
         </Link>
+        <p className="mt-4">
+          <Link href="/feed.xml" className="underline">
+            Follow new projects with RSS
+          </Link>
+        </p>
       </section>
     </div>
   );
